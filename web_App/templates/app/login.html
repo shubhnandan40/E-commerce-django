@@ -1,0 +1,41 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block title %}Login{% endblock title %}
+
+{% block main-content %}
+    <div class="container">
+        <div class="row my-5">
+            <div class="col-sm-12 offser-sm-3">
+                <h3>Login</h3>
+                <hr>
+                <form action="" method="post" navalidate class="showdow p-5">
+                    {% csrf_token %}
+                    {% for fm in form %}
+                        {{fm.label_tag}} {{fm}} <small class="text-danger">{{fm.errors|striptags}}</small>
+                        <br>
+                    {% endfor %}
+                    <small>
+                        <a href="{% url "password_reset" %}">Forget Password?</a>
+                        <br>
+                        <input type="submit" class="btn btn-primary mt-4" value="Login">
+                        <div class="text-center text-primary fw-bold">
+                            <small>
+                                New User? <a href="{% url 'registration' %}" class="text-danger">Create New Account</a>
+                            </small>
+                        </div>
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-{{msg.tags}}" role="alert">
+                            {{msg}}
+                        </div>
+                        {% endif %}
+                        {% for msg in messages %}
+                            <div class="alert alert-{{meg.tags}}" role="alert">
+                                {{msg}}
+                            </div>
+                        {% endfor %}
+                    </small>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock main-content %}
